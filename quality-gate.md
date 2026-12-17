@@ -56,6 +56,19 @@ For YouTube title and LinkedIn hooks:
 - **TikTok:** Does the script open in the middle of the story (not "In today's episode...")? Is it under 90 seconds?
 - **Thumbnail:** Does the text overlay complement (not repeat) the YouTube title? Max 3 elements?
 
+### 6. AI-Writing Patterns
+Read `.claude/skills/remove-ai-words/SKILL.md` before you start, and run its **Mode 1: Audit** on every text output (skip the thumbnail brief's image prompt). Stay in audit mode. Don't rewrite.
+
+Apply it with these HC overrides. Where they conflict with the skill, they win:
+- **Contrast lines are part of the voice.** One "it's not X, it's Y" or "Y rather than X" is fine. Flag only when three or more show up in a short passage, or when every LinkedIn variant or slide leans on the same shape.
+- **Rule of three:** flag only when the triplets stack up or the list has been padded to reach three. A real list of three is fine.
+- **The mid-2026 word list** (challenge, matters, practical, prioritize, clearer, steady, quietly, and the rest) comes from one source the skill marks unreliable. Report clusters as a note, never as a flag, and never let them lower a score. "Leverage" as a verb stays banned under section 1.
+- **Report the fix, not an AI score.** Label each finding with the problem underneath it: missing specifics, unnamed or unsupported source, empty significance claim, chat leftover, or placeholder. Never write that a piece "sounds AI-generated" or "was written by AI."
+- **Strongest evidence first:** chat leftovers ("I hope this helps," "here is a"), unfilled placeholders, tool markup, and statistics with no traceable source come first. Vocabulary and punctuation come last.
+- **Em dashes and bold** are weak signs on LinkedIn and Instagram. Flag them only alongside other signs.
+
+Any placeholder, chat leftover, or untraceable statistic drops that output to at least NEEDS MINOR EDITS.
+
 ---
 
 ## Scoring
@@ -64,6 +77,7 @@ For each output, give:
 - **Overall score:** PUBLISH-READY / NEEDS MINOR EDITS / NEEDS SIGNIFICANT REVISION
 - **Firewall:** PASSED / VIOLATION (describe)
 - **Voice:** STRONG / ACCEPTABLE / OFF-BRAND
+- **AI patterns:** CLEAN / LOW / MODERATE / HIGH, by how dense the findings from section 6 are
 - **Specific flags:** List each issue with a quoted excerpt and a one-sentence explanation of the problem
 
 ---
@@ -81,10 +95,14 @@ Date: [today]
 Overall: [PUBLISH-READY / NEEDS MINOR EDITS / NEEDS SIGNIFICANT REVISION]
 Firewall: [PASSED / VIOLATION]
 Voice: [STRONG / ACCEPTABLE / OFF-BRAND]
+AI patterns: [CLEAN / LOW / MODERATE / HIGH]
 
 Flags:
 - [Quoted excerpt] → [Problem]
 - [Quoted excerpt] → [Problem]
+
+AI-pattern findings (strongest first):
+- [Quoted excerpt, under 15 words] → [sign] → [problem underneath: missing specifics / unsupported source / empty significance / chat leftover / placeholder]
 
 AEO/EEAC:
 - H2 questions: [GOOD / FLAG]
@@ -98,6 +116,7 @@ AEO/EEAC:
 Overall: [score]
 Firewall: [PASSED / VIOLATION]
 
+AI patterns: [CLEAN / LOW / MODERATE / HIGH]
 Title recommendation: [STRONG / WEAK — one sentence why]
 Description first 150 chars: [STRONG / WEAK]
 Flags: [list]
@@ -108,6 +127,7 @@ Flags: [list]
 Overall: [score]
 Firewall: [PASSED / VIOLATION]
 
+AI patterns: [CLEAN / LOW / MODERATE / HIGH]
 Variant 1 (Contrarian): [STRONG / ACCEPTABLE / OFF-BRAND]
 Variant 2 (Story): [STRONG / ACCEPTABLE / OFF-BRAND]
 Variant 3 (List): [STRONG / ACCEPTABLE / OFF-BRAND]
@@ -119,6 +139,7 @@ Flags: [list]
 
 ## INSTAGRAM CAROUSEL
 Overall: [score]
+AI patterns: [CLEAN / LOW / MODERATE / HIGH]
 Slide 1 hook: [STRONG / WEAK]
 Flags: [list]
 
@@ -126,6 +147,7 @@ Flags: [list]
 
 ## TIKTOK SCRIPT
 Overall: [score]
+AI patterns: [CLEAN / LOW / MODERATE / HIGH]
 Opening hook: [STRONG / WEAK]
 Estimated length: [XX seconds]
 Flags: [list]
@@ -144,6 +166,8 @@ Flags: [list]
 ## SUMMARY FOR TRENT
 
 [2-3 sentences. What's ready to publish? What needs a look before it goes out? Any firewall concerns?]
+
+Verify before publishing: [every statistic, study, or source named in the outputs that the transcript doesn't support. Write "None" if there aren't any.]
 ```
 
 ---

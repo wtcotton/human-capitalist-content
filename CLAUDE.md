@@ -59,6 +59,7 @@ Spawn a Task for the Quality Gate agent. It reviews ALL outputs for:
 - Firewall violations
 - Generic AI tone
 - Any iCIMS drift
+- AI-writing patterns, using `.claude/skills/remove-ai-words/SKILL.md` in audit mode with the HC overrides in `quality-gate.md` section 6
 
 Output: `/episodes/[guest-slug]/outputs/quality-report.md`
 
